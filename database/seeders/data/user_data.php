@@ -106,7 +106,7 @@ return [
     ],
     'portfolio' => [
         'intro' => [
-            'line1' => "Hello, I'm Alex",
+            'line1' => "Hello, I'm John",
             'line2' => "I'm a software developer with " . DynamicValueEnum::YEARS_WORKED->value . " years of experience",
         ],
         'about' => [
