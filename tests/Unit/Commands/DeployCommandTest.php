@@ -24,6 +24,8 @@ describe('DeployCommand tests', function () {
         Process::assertRan(['npm', 'ci']);
         Process::assertRan(['npm', 'run', 'build']);
 
+        Process::assertRan(fn (PendingProcess $process) => in_array('migrate', $process->command, true) && in_array('--force', $process->command, true));
+
         foreach (['optimize:clear', 'optimize', 'octane:reload'] as $command) {
             Process::assertRan(fn (PendingProcess $process) => in_array($command, $process->command, true));
         }
@@ -40,6 +42,7 @@ describe('DeployCommand tests', function () {
 
         Process::assertDidntRun(['git', 'checkout', 'v9.9.9']);
         Process::assertDidntRun(['npm', 'ci']);
+        Process::assertDidntRun(fn (PendingProcess $process) => in_array('migrate', $process->command, true));
     });
 
     it('stops when there are uncommitted changes', function () {

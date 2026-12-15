@@ -21,7 +21,7 @@ class DeployCommand extends Command
      *
      * @var string
      */
-    protected $description = 'Fetch the git tags, switch to one, build the frontend and refresh the app caches and Octane';
+    protected $description = 'Fetch the git tags, switch to one, build the frontend, run the migrations and refresh the app caches and Octane';
 
     /**
      * Execute the console command.
@@ -70,9 +70,9 @@ class DeployCommand extends Command
             $this->npm(...$npmArguments);
         }
 
-        foreach (['optimize:clear', 'optimize', 'octane:reload'] as $command) {
-            $this->components->info("Running {$command}");
-            $this->artisan($command);
+        foreach ([['optimize:clear'], ['migrate', '--force'], ['optimize'], ['octane:reload']] as $artisanArguments) {
+            $this->components->info('Running '.implode(' ', $artisanArguments));
+            $this->artisan(...$artisanArguments);
         }
 
         $this->components->info("Now on {$tag}");
@@ -100,11 +100,11 @@ class DeployCommand extends Command
             ->throw();
     }
 
-    private function artisan(string $command): void
+    private function artisan(string ...$arguments): void
     {
         Process::path(base_path())
             ->forever()
-            ->run([PHP_BINARY, 'artisan', $command, '--no-interaction'], fn (string $type, string $output) => $this->output->write($output))
+            ->run([PHP_BINARY, 'artisan', ...$arguments, '--no-interaction'], fn (string $type, string $output) => $this->output->write($output))
             ->throw();
     }
 }
