@@ -340,7 +340,7 @@ return [
         'Astro',
         '.NET',
     ],
-    'sites' => [
+    'links' => [
         [
             'name' => 'GitHub',
             'url'  => 'https://github.com/example',

@@ -3,7 +3,7 @@
 namespace App\Actions\Cv\Pdf;
 
 use App\Actions\Cv\Profile\GetProfileAction;
-use App\Actions\Site\GetSitesByTypeAction;
+use App\Actions\Link\GetLinksByTypeAction;
 use App\Enums\TypeEnum;
 
 class GetProfileForPdfAction
@@ -15,13 +15,13 @@ class GetProfileForPdfAction
     public function execute(int $userId): array
     {
         $profile = resolve(GetProfileAction::class)->execute($userId);
-        $sites   = resolve(GetSitesByTypeAction::class)->execute($userId, TypeEnum::CV);
+        $links   = resolve(GetLinksByTypeAction::class)->execute($userId, TypeEnum::CV);
 
         return [
             'fullname' => $profile->fullname,
             'intro'    => $profile->formattedIntro,
             'location' => $profile->location,
-            'sites'    => $sites,
+            'links'    => $links,
         ];
     }
 }

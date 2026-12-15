@@ -154,10 +154,10 @@
                             <td class="profile-meta-value">{{ $profile['location'] }}</td>
                         </tr>
                     @endif
-                    @foreach ($profile['sites'] ?? [] as $profileSite)
+                    @foreach ($profile['links'] ?? [] as $profileLink)
                         <tr>
-                            <td class="profile-meta-label">{{ $profileSite['name'] }}</td>
-                            <td class="profile-meta-value">{{ preg_replace(['#^https?://(www\.)?#', '#/$#'], '', $profileSite['url']) }}</td>
+                            <td class="profile-meta-label">{{ $profileLink['name'] }}</td>
+                            <td class="profile-meta-value">{{ preg_replace(['#^https?://(www\.)?#', '#/$#'], '', $profileLink['url']) }}</td>
                         </tr>
                     @endforeach
                 </table>

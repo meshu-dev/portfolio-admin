@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Actions\Site;
+namespace App\Actions\Link;
 
-use App\Models\Site;
+use App\Models\Link;
 use Illuminate\Support\Facades\Auth;
 
-class DeleteSiteAction
+class DeleteLinkAction
 {
     /**
      * @param string $id
@@ -13,7 +13,7 @@ class DeleteSiteAction
      */
     public function execute(string $id): bool
     {
-        return Site::where('user_id', Auth::id())
+        return Link::where('user_id', Auth::id())
                    ->where('id', $id)
                    ->delete();
     }

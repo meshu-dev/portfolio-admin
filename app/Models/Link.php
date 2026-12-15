@@ -6,11 +6,11 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
-class Site extends Model
+class Link extends Model
 {
     use HasUuids;
 
-    protected $table = 'sites';
+    protected $table = 'links';
 
     protected $fillable = ['user_id', 'name', 'url', 'icons'];
 
@@ -21,7 +21,7 @@ class Site extends Model
      */
     public function files(): BelongsToMany
     {
-        return $this->belongsToMany(File::class, 'site_files', 'site_id', 'file_id');
+        return $this->belongsToMany(File::class, 'link_files', 'link_id', 'file_id');
     }
 
     /**
@@ -29,7 +29,7 @@ class Site extends Model
      */
     public function types(): BelongsToMany
     {
-        return $this->belongsToMany(Type::class, 'type_sites', 'site_id', 'type_id');
+        return $this->belongsToMany(Type::class, 'type_links', 'link_id', 'type_id');
     }
 
     protected function casts(): array

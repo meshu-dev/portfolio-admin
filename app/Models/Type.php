@@ -14,10 +14,10 @@ class Type extends Model
     public $timestamps = false;
 
     /**
-     * @return HasMany<Site, $this>
+     * @return HasMany<Link, $this>
      */
-    public function sites(int $userId): HasMany
+    public function links(int $userId): HasMany
     {
-        return $this->hasMany(Site::class)->where('user_id', $userId);
+        return $this->hasMany(Link::class)->where('user_id', $userId);
     }
 }

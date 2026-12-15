@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Actions\Site\{DeleteSiteAction, GetAllSitesAction, GetSiteAction, UpsertSiteAction};
+use App\Actions\Link\{DeleteLinkAction, GetAllLinksAction, GetLinkAction, UpsertLinkAction};
 use App\Enums\FlashTypeEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LinkRequest;
@@ -14,13 +14,13 @@ class LinkController extends Controller
 {
     public function list(): Response
     {
-        $links = resolve(GetAllSitesAction::class)->execute();
+        $links = resolve(GetAllLinksAction::class)->execute();
         return Inertia::render('Link/Links', ['links' => $links]);
     }
 
     public function view(string $id): Response
     {
-        $link = resolve(GetSiteAction::class)->execute($id);
+        $link = resolve(GetLinkAction::class)->execute($id);
         return Inertia::render('Link/Link', ['link' => resolve(LinkResource::class, ['resource' => $link])]);
     }
 
@@ -31,7 +31,7 @@ class LinkController extends Controller
 
     public function add(LinkRequest $request): RedirectResponse
     {
-        resolve(UpsertSiteAction::class)->execute($request->all());
+        resolve(UpsertLinkAction::class)->execute($request->all());
 
         Inertia::flash([
             'message' => 'Link has been added',
@@ -44,7 +44,7 @@ class LinkController extends Controller
     public function edit(LinkRequest $request, string $id): RedirectResponse
     {
         $request->merge(['id' => $id]);
-        resolve(UpsertSiteAction::class)->execute($request->all());
+        resolve(UpsertLinkAction::class)->execute($request->all());
 
         Inertia::flash([
             'message' => 'Link has been updated',
@@ -56,7 +56,7 @@ class LinkController extends Controller
 
     public function delete(string $id): RedirectResponse
     {
-        resolve(DeleteSiteAction::class)->execute($id);
+        resolve(DeleteLinkAction::class)->execute($id);
 
         Inertia::flash([
             'message' => 'Link has been deleted',

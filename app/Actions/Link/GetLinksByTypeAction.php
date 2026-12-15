@@ -1,20 +1,20 @@
 <?php
 
-namespace App\Actions\Site;
+namespace App\Actions\Link;
 
 use App\Enums\TypeEnum;
-use App\Models\Site;
+use App\Models\Link;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
-class GetSitesByTypeAction
+class GetLinksByTypeAction
 {
     /**
-     * @return Collection<int, Site>
+     * @return Collection<int, Link>
      */
     public function execute(int $userId, TypeEnum $type): Collection
     {
-        return Site::where('user_id', $userId)
+        return Link::where('user_id', $userId)
                    ->whereHas('types', function (Builder $query) use ($type) {
                        $query->where('types.id', $type->value);
                    })

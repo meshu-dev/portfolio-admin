@@ -1,7 +1,7 @@
 <?php
 
 use App\Enums\{FlashTypeEnum, UserEnum};
-use App\Models\{Site, Type, User};
+use App\Models\{Link, Type, User};
 use Illuminate\Http\UploadedFile;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -12,7 +12,7 @@ describe('LinkController tests', function () {
 
     it('loads links list page', function () {
         // Arrange
-        $links = Site::where('user_id', UserEnum::ADMIN)->get();
+        $links = Link::where('user_id', UserEnum::ADMIN)->get();
 
         // Act
         $response = $this->get(route('links.list'));
@@ -26,7 +26,7 @@ describe('LinkController tests', function () {
 
     it('loads view link page', function () {
         // Arrange
-        $link = Site::where('user_id', UserEnum::ADMIN)->firstOrFail();
+        $link = Link::where('user_id', UserEnum::ADMIN)->firstOrFail();
 
         // Act
         $response = $this->get(route('links.view', ['id' => $link->id]));
@@ -75,7 +75,7 @@ describe('LinkController tests', function () {
 
     it('edits existing link', function () {
         // Arrange
-        $link = Site::where('user_id', UserEnum::ADMIN)->firstOrFail();
+        $link = Link::where('user_id', UserEnum::ADMIN)->firstOrFail();
         $type = Type::where('name', 'CV')->firstOrFail();
 
         $params = [
@@ -98,7 +98,7 @@ describe('LinkController tests', function () {
 
     it('deletes an existing link', function () {
         // Arrange
-        $params = ['id' => Site::where('user_id', UserEnum::ADMIN)->where('name', 'Website')->firstOrFail()->id];
+        $params = ['id' => Link::where('user_id', UserEnum::ADMIN)->where('name', 'Website')->firstOrFail()->id];
 
         // Act
         $response = $this->delete(route('links.delete', $params));
