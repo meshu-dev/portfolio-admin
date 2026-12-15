@@ -21,7 +21,8 @@ class DeployController extends Controller
         return Inertia::render('Deploy', [
             'site'       => $site,
             'canDeploy'  => $request->user()?->id === UserEnum::ADMIN->value,
-            'actionsUrl' => 'https://github.com/' . config("services.github.sites.{$site}.repository") . '/actions',
+            'actionsUrl' => 'https://github.com/' . config("services.github.sites.{$site}.repository")
+                . '/actions/workflows/' . config("services.github.sites.{$site}.workflow"),
         ]);
     }
 

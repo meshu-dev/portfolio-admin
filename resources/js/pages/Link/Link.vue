@@ -9,15 +9,15 @@ import FormField from '@/components/FormField.vue';
 import FormPanel from '@/components/FormPanel.vue';
 import { LinkButton } from '@/components/LinkButton';
 import PageHeader from '@/components/PageHeader.vue';
-import type { Site, Type } from '@/types/portfolio';
+import type { Link, Type } from '@/types/portfolio';
 import { Checkbox } from '@/components/ui/checkbox';
 import ErrorMessage from '@/components/ErrorMessage.vue';
 
-const props = defineProps({ site: Object, types: Array<Type>, errors: Object });
-const site: Site | null = props?.site?.data ? (props.site.data as Site) : null;
+const props = defineProps({ link: Object, types: Array<Type>, errors: Object });
+const link: Link | null = props?.link?.data ? (props.link.data as Link) : null;
 
-const formUrl: string = site ? `/sites/${site.id}` : '/sites';
-const formMethod: string = site ? 'put' : 'post';
+const formUrl: string = link ? `/links/${link.id}` : '/links';
+const formMethod: string = link ? 'put' : 'post';
 
 type FormType = { [key: number]: boolean };
 type IconType = { [key: string]: string };
@@ -26,14 +26,14 @@ const formTypes: FormType = {};
 const formIcons: IconType = {};
 
 props?.types?.forEach((type: Type) => {
-    const siteType: Type | undefined = site?.types.find((siteType: Type) => siteType.id == type.id);
-    formTypes[type.id] = siteType ? true : false;
-    formIcons[type.key] = site?.icons && site?.icons[type.key] ? site?.icons[type.key] : '';
+    const linkType: Type | undefined = link?.types.find((linkType: Type) => linkType.id == type.id);
+    formTypes[type.id] = linkType ? true : false;
+    formIcons[type.key] = link?.icons && link?.icons[type.key] ? link?.icons[type.key] : '';
 });
 
 const form = useForm({
-    name: site?.name,
-    url: site?.url,
+    name: link?.name,
+    url: link?.url,
     icons: formIcons,
     types: formTypes,
 });
@@ -60,7 +60,7 @@ const transformData = (data: Record<string, FormDataConvertible>) => {
 </script>
 
 <template>
-    <PageHeader :value="site?.name || 'Add a site'" description="Sites" />
+    <PageHeader :value="link?.name || 'Add a link'" description="Links" />
     <FormPanel>
         <Form :action="formUrl" :method="formMethod" :transform="transformData" class="grid gap-5">
             <div class="grid gap-5 sm:grid-cols-2">
@@ -102,7 +102,7 @@ const transformData = (data: Record<string, FormDataConvertible>) => {
             </fieldset>
             <div class="flex gap-2">
                 <Button class="cursor-pointer" type="submit">Save changes</Button>
-                <LinkButton href="/sites" variant="ghost">Cancel</LinkButton>
+                <LinkButton href="/links" variant="ghost">Cancel</LinkButton>
             </div>
         </Form>
     </FormPanel>

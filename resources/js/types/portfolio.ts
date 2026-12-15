@@ -62,7 +62,7 @@ export type Type = {
     name: string
 }
 
-export type Site = {
+export type Link = {
     id: string
     name: string
     url: string

@@ -37,7 +37,7 @@ export const navGroups: NavGroup[] = [
         site: null,
         items: [
             { name: 'Technologies', url: '/technologies' },
-            { name: 'Sites', url: '/sites' },
+            { name: 'Links', url: '/links' },
         ],
     },
 ];

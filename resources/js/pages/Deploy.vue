@@ -42,7 +42,7 @@ const deploy = () => {
                 class="text-[0.9375rem] underline underline-offset-2"
                 :class="site === 'cv' ? 'hover:text-cv' : 'hover:text-portfolio'"
             >
-                See progress on GitHub
+                View deploys on GitHub
             </a>
         </div>
     </FormPanel>

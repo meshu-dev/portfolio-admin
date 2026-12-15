@@ -5,53 +5,53 @@ namespace App\Http\Controllers\Admin;
 use App\Actions\Site\{DeleteSiteAction, GetAllSitesAction, GetSiteAction, UpsertSiteAction};
 use App\Enums\FlashTypeEnum;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\SiteRequest;
-use App\Http\Resources\Admin\SiteResource;
+use App\Http\Requests\LinkRequest;
+use App\Http\Resources\Admin\LinkResource;
 use Inertia\{Inertia, Response};
 use Symfony\Component\HttpFoundation\RedirectResponse;
 
-class SiteController extends Controller
+class LinkController extends Controller
 {
     public function list(): Response
     {
-        $sites = resolve(GetAllSitesAction::class)->execute();
-        return Inertia::render('Site/Sites', ['sites' => $sites]);
+        $links = resolve(GetAllSitesAction::class)->execute();
+        return Inertia::render('Link/Links', ['links' => $links]);
     }
 
     public function view(string $id): Response
     {
-        $site = resolve(GetSiteAction::class)->execute($id);
-        return Inertia::render('Site/Site', ['site' => resolve(SiteResource::class, ['resource' => $site])]);
+        $link = resolve(GetSiteAction::class)->execute($id);
+        return Inertia::render('Link/Link', ['link' => resolve(LinkResource::class, ['resource' => $link])]);
     }
 
     public function new(): Response
     {
-        return Inertia::render('Site/Site');
+        return Inertia::render('Link/Link');
     }
 
-    public function add(SiteRequest $request): RedirectResponse
+    public function add(LinkRequest $request): RedirectResponse
     {
         resolve(UpsertSiteAction::class)->execute($request->all());
 
         Inertia::flash([
-            'message' => 'Site has been added',
+            'message' => 'Link has been added',
             'type'    => FlashTypeEnum::SUCCESS,
         ]);
 
-        return to_route('sites.list');
+        return to_route('links.list');
     }
 
-    public function edit(SiteRequest $request, string $id): RedirectResponse
+    public function edit(LinkRequest $request, string $id): RedirectResponse
     {
         $request->merge(['id' => $id]);
         resolve(UpsertSiteAction::class)->execute($request->all());
 
         Inertia::flash([
-            'message' => 'Site has been updated',
+            'message' => 'Link has been updated',
             'type'    => FlashTypeEnum::SUCCESS,
         ]);
 
-        return to_route('sites.list');
+        return to_route('links.list');
     }
 
     public function delete(string $id): RedirectResponse
@@ -59,10 +59,10 @@ class SiteController extends Controller
         resolve(DeleteSiteAction::class)->execute($id);
 
         Inertia::flash([
-            'message' => 'Site has been deleted',
+            'message' => 'Link has been deleted',
             'type'    => FlashTypeEnum::SUCCESS,
         ]);
 
-        return to_route('sites.list');
+        return to_route('links.list');
     }
 }

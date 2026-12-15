@@ -3,7 +3,7 @@
 use App\Http\Controllers\Admin\{
     AuthController,
     DeployController,
-    SiteController,
+    LinkController,
     TechnologyController,
 };
 use App\Http\Controllers\Admin\Cv\{
@@ -94,13 +94,13 @@ Route::middleware(['auth:web'])->group(function () {
         Route::delete('/{id}', [TechnologyController::class, 'delete'])->name('technologies.delete');
     });
 
-    Route::prefix('sites')->group(function () {
-        Route::get('/', [SiteController::class, 'list'])->name('sites.list');
-        Route::get('/new', [SiteController::class, 'new'])->name('sites.new');
-        Route::get('/{id}', [SiteController::class, 'view'])->name('sites.view');
-        Route::post('/', [SiteController::class, 'add'])->name('sites.add');
-        Route::put('/{id}', [SiteController::class, 'edit'])->name('sites.edit');
-        Route::delete('/{id}', [SiteController::class, 'delete'])->name('sites.delete');
+    Route::prefix('links')->group(function () {
+        Route::get('/', [LinkController::class, 'list'])->name('links.list');
+        Route::get('/new', [LinkController::class, 'new'])->name('links.new');
+        Route::get('/{id}', [LinkController::class, 'view'])->name('links.view');
+        Route::post('/', [LinkController::class, 'add'])->name('links.add');
+        Route::put('/{id}', [LinkController::class, 'edit'])->name('links.edit');
+        Route::delete('/{id}', [LinkController::class, 'delete'])->name('links.delete');
     });
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

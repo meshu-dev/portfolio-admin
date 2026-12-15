@@ -6,7 +6,7 @@ use App\Http\Resources\TypeResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class SiteResource extends JsonResource
+class LinkResource extends JsonResource
 {
     /**
      * Transform the resource into an array.

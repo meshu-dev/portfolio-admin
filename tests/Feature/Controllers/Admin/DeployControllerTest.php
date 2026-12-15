@@ -31,7 +31,7 @@ describe('DeployController tests', function () {
             fn (Assert $page) => $page->component('Deploy')
                                       ->where('site', $site)
                                       ->where('canDeploy', true)
-                                      ->where('actionsUrl', "https://github.com/owner/{$site}/actions")
+                                      ->where('actionsUrl', "https://github.com/owner/{$site}/actions/workflows/deploy.yml")
         );
     })->with(['cv', 'portfolio']);
 
