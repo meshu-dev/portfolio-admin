@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\{
     AuthController,
+    DeployController,
     SiteController,
     TechnologyController,
 };
@@ -27,6 +28,11 @@ Route::middleware(['auth:web'])->group(function () {
     Route::get('/', [ProfileController::class, 'view'])->name('profile.view');
 
     Route::prefix('cv')->group(function () {
+        Route::prefix('deploy')->group(function () {
+            Route::get('/', [DeployController::class, 'view'])->defaults('site', 'cv')->name('cv-deploy.view');
+            Route::post('/', [DeployController::class, 'deploy'])->defaults('site', 'cv')->name('cv-deploy.run');
+        });
+
         Route::put('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
 
         Route::prefix('skills')->group(function () {
@@ -51,6 +57,11 @@ Route::middleware(['auth:web'])->group(function () {
     });
 
     Route::prefix('portfolio')->group(function () {
+        Route::prefix('deploy')->group(function () {
+            Route::get('/', [DeployController::class, 'view'])->defaults('site', 'portfolio')->name('portfolio-deploy.view');
+            Route::post('/', [DeployController::class, 'deploy'])->defaults('site', 'portfolio')->name('portfolio-deploy.run');
+        });
+
         Route::prefix('intro')->group(function () {
             Route::get('/', [IntroController::class, 'view'])->name('intro.view');
             Route::put('/', [IntroController::class, 'edit'])->name('intro.edit');
