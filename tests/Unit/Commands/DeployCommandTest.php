@@ -21,6 +21,8 @@ describe('DeployCommand tests', function () {
 
         Process::assertRan(['git', 'fetch', '--tags']);
         Process::assertRan(['git', 'checkout', 'v4.0.0']);
+        Process::assertRan(['npm', 'ci']);
+        Process::assertRan(['npm', 'run', 'build']);
 
         foreach (['optimize:clear', 'optimize', 'octane:reload'] as $command) {
             Process::assertRan(fn (PendingProcess $process) => in_array($command, $process->command, true));
@@ -37,6 +39,7 @@ describe('DeployCommand tests', function () {
         $this->artisan('app:deploy', ['tag' => 'v9.9.9'])->assertFailed();
 
         Process::assertDidntRun(['git', 'checkout', 'v9.9.9']);
+        Process::assertDidntRun(['npm', 'ci']);
     });
 
     it('stops when there are uncommitted changes', function () {

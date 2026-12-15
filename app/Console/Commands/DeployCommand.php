@@ -21,7 +21,7 @@ class DeployCommand extends Command
      *
      * @var string
      */
-    protected $description = 'Fetch the git tags, switch to one and refresh the app caches and Octane';
+    protected $description = 'Fetch the git tags, switch to one, build the frontend and refresh the app caches and Octane';
 
     /**
      * Execute the console command.
@@ -65,6 +65,11 @@ class DeployCommand extends Command
         $this->components->info("Switching to {$tag}");
         $this->git('checkout', $tag);
 
+        foreach ([['ci'], ['run', 'build']] as $npmArguments) {
+            $this->components->info('Running npm '.implode(' ', $npmArguments));
+            $this->npm(...$npmArguments);
+        }
+
         foreach (['optimize:clear', 'optimize', 'octane:reload'] as $command) {
             $this->components->info("Running {$command}");
             $this->artisan($command);
@@ -85,6 +90,14 @@ class DeployCommand extends Command
     private function git(string ...$arguments): string
     {
         return Process::path(base_path())->run(['git', ...$arguments])->throw()->output();
+    }
+
+    private function npm(string ...$arguments): void
+    {
+        Process::path(base_path())
+            ->forever()
+            ->run(['npm', ...$arguments], fn (string $type, string $output) => $this->output->write($output))
+            ->throw();
     }
 
     private function artisan(string $command): void
