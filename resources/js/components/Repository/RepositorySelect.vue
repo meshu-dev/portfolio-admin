@@ -12,7 +12,7 @@ const selectedRepositories = defineModel()
 </script>
 
 <template>
-    <Select name="technologies" multiple v-model:modelValue="selectedRepositories">
+    <Select name="repositories" multiple v-model:modelValue="selectedRepositories">
         <SelectTrigger class="w-full">
             <SelectValue placeholder="Choose repositories" />
         </SelectTrigger>

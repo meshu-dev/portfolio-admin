@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin\Portfolio;
 
+use App\Actions\Technology\GetAllTechnologiesAction;
 use App\Actions\Portfolio\About\{GetAboutAction, UpdateAboutAction};
 use App\Enums\FlashTypeEnum;
 use App\Http\Controllers\Controller;
@@ -16,7 +17,10 @@ class AboutController extends Controller
     public function view(): Response
     {
         $about = resolve(GetAboutAction::class)->execute((int) Auth::id());
-        return Inertia::render('Portfolio/About', ['about' => resolve(AboutResource::class, ['resource' => $about])]);
+        return Inertia::render('Portfolio/About', [
+            'about'        => resolve(AboutResource::class, ['resource' => $about]),
+            'technologies' => resolve(GetAllTechnologiesAction::class)->execute(),
+        ]);
     }
 
     public function edit(AboutRequest $request): RedirectResponse

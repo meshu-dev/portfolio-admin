@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Admin\Portfolio;
 
 use App\Actions\Portfolio\Project\{DeleteProjectAction, GetProjectAction, UpsertProjectAction};
+use App\Actions\Portfolio\Repository\GetRepositoriesAction;
+use App\Actions\Technology\GetAllTechnologiesAction;
 use App\Enums\FlashTypeEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Portfolio\ProjectRequest;
@@ -23,12 +25,19 @@ class ProjectController extends Controller
     public function view(string $id): Response
     {
         $project = resolve(GetProjectAction::class)->execute((int) Auth::id(), $id);
-        return Inertia::render('Portfolio/Project', ['project' => new ProjectResource($project)]);
+        return Inertia::render('Portfolio/Project', [
+            'project'      => new ProjectResource($project),
+            'repositories' => resolve(GetRepositoriesAction::class)->execute(),
+            'technologies' => resolve(GetAllTechnologiesAction::class)->execute(),
+        ]);
     }
 
     public function new(): Response
     {
-        return Inertia::render('Portfolio/Project');
+        return Inertia::render('Portfolio/Project', [
+            'repositories' => resolve(GetRepositoriesAction::class)->execute(),
+            'technologies' => resolve(GetAllTechnologiesAction::class)->execute(),
+        ]);
     }
 
     public function add(ProjectRequest $request): RedirectResponse

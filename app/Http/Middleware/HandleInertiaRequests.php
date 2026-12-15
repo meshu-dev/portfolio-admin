@@ -2,8 +2,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Actions\Portfolio\Repository\GetRepositoriesAction;
-use App\Actions\Technology\GetAllTechnologiesAction;
 use App\Actions\Type\GetAllTypesAction;
 use App\Models\Type;
 use Illuminate\Http\Request;
@@ -53,9 +51,7 @@ class HandleInertiaRequests extends Middleware
     public function shareOnce(Request $request): array
     {
         return array_merge(parent::shareOnce($request), [
-            'technologies' => fn () => resolve(GetAllTechnologiesAction::class)->execute(),
             'types'        => fn () => resolve(GetAllTypesAction::class)->execute(),
-            'repositories' => fn () => resolve(GetRepositoriesAction::class)->execute(),
         ]);
     }
 }
