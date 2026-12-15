@@ -62,5 +62,24 @@ return [
                 'default' => 'Verification for token has failed'
             ],
         ]
-    ]
+    ],
+
+    'github' => [
+        'api_url' => 'https://api.github.com',
+        // A fine-grained token with "Actions: read and write" on the repositories below
+        'deploy_token' => env('GITHUB_DEPLOY_TOKEN'),
+        // The public sites that can be deployed from the admin, keyed by site
+        'sites' => [
+            'portfolio' => [
+                'repository' => env('GITHUB_PORTFOLIO_REPOSITORY', 'meshu-dev/portfolio'),
+                'workflow'   => env('GITHUB_PORTFOLIO_WORKFLOW', 'deploy.yml'),
+                'ref'        => env('GITHUB_PORTFOLIO_REF', 'main'),
+            ],
+            'cv' => [
+                'repository' => env('GITHUB_CV_REPOSITORY', 'meshu-dev/cv'),
+                'workflow'   => env('GITHUB_CV_WORKFLOW', 'deploy.yml'),
+                'ref'        => env('GITHUB_CV_REF', 'main'),
+            ],
+        ],
+    ],
 ];

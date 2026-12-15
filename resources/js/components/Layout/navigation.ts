@@ -18,6 +18,7 @@ export const navGroups: NavGroup[] = [
             { name: 'Skills', url: '/cv/skills' },
             { name: 'Work experience', url: '/cv/work-experiences' },
             { name: 'PDF', url: '/cv/pdf' },
+            { name: 'Deploy', url: '/cv/deploy' },
         ],
     },
     {
@@ -28,6 +29,7 @@ export const navGroups: NavGroup[] = [
             { name: 'About', url: '/portfolio/about' },
             { name: 'Projects', url: '/portfolio/projects' },
             { name: 'Repositories', url: '/portfolio/repositories' },
+            { name: 'Deploy', url: '/portfolio/deploy' },
         ],
     },
     {
