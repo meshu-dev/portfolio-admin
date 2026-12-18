@@ -12,17 +12,17 @@ const options: { value: Mode; label: string; icon: typeof Sun }[] = [
 </script>
 
 <template>
-    <div role="radiogroup" aria-label="Theme" class="flex gap-1 rounded-lg border bg-background p-1">
+    <div role="radiogroup" aria-label="Theme" class="flex gap-1">
         <button
             v-for="option in options"
             :key="option.value"
             type="button"
             role="radio"
             :aria-checked="mode === option.value"
-            class="flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-md px-2 py-2 text-xs text-muted-foreground transition-colors hover:text-foreground aria-checked:bg-panel aria-checked:font-semibold aria-checked:text-foreground aria-checked:shadow-[0_0_0_1px_var(--border)]"
+            class="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-[0.9375rem] text-foreground/85 transition-colors hover:bg-accent hover:text-foreground aria-checked:bg-accent aria-checked:font-semibold aria-checked:text-foreground"
             @click="setMode(option.value)"
         >
-            <component :is="option.icon" class="size-3.5" aria-hidden="true" />
+            <component :is="option.icon" class="size-4" aria-hidden="true" />
             {{ option.label }}
         </button>
     </div>
