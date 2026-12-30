@@ -1,4 +1,5 @@
-[![Test Build Status](https://github.com/meshu-dev/portfolio-admin/actions/workflows/ci.yml/badge.svg)](https://github.com/meshu-dev/portfolio-admin/actions)
+[![Test Build Status](https://github.com/meshu-dev/portfolio-admin/actions/workflows/ci.yml/badge.svg)](https://github.com/meshu-dev/portfolio-admin/actions)&nbsp;&nbsp;
+[![Deploy](https://github.com/meshu-dev/portfolio-admin/actions/workflows/deploy.yml/badge.svg)](https://github.com/meshu-dev/portfolio-admin/actions)
 
 A Laravel app to manage data for my CV and Portfolio websites via an admin panel built with Vue.js.
 
