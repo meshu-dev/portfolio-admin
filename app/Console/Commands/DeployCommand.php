@@ -70,7 +70,7 @@ class DeployCommand extends Command
             $this->npm(...$npmArguments);
         }
 
-        foreach ([['optimize:clear'], ['migrate', '--force'], ['optimize'], ['octane:reload']] as $artisanArguments) {
+        foreach ([['optimize:clear'], ['migrate', '--force'], ['optimize'], ['octane:reload'], ['queue:restart']] as $artisanArguments) {
             $this->components->info('Running '.implode(' ', $artisanArguments));
             $this->artisan(...$artisanArguments);
         }

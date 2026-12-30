@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\{
     AuthController,
     ContactController,
     CvController,
+    DeployController,
     PortfolioController,
 };
 use Illuminate\Support\Facades\Route;
@@ -21,3 +22,6 @@ Route::middleware(['auth:sanctum'])->group(function () {
 });
 
 Route::post('/contact', [ContactController::class, 'sendMessage'])->name('contact');
+
+// Called by the deploy workflow on GitHub when a version tag is pushed
+Route::post('/deploy', [DeployController::class, 'deploy'])->middleware('throttle:5,1')->name('deploy');

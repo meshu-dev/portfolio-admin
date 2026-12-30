@@ -26,7 +26,7 @@ describe('DeployCommand tests', function () {
 
         Process::assertRan(fn (PendingProcess $process) => in_array('migrate', $process->command, true) && in_array('--force', $process->command, true));
 
-        foreach (['optimize:clear', 'optimize', 'octane:reload'] as $command) {
+        foreach (['optimize:clear', 'optimize', 'octane:reload', 'queue:restart'] as $command) {
             Process::assertRan(fn (PendingProcess $process) => in_array($command, $process->command, true));
         }
     });
