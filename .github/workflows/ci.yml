@@ -56,6 +56,19 @@ jobs:
       - name: Run tests with code coverage
         run: composer run test
 
+      - name: Install Playwright's browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser tests
+        run: vendor/bin/pest --testsuite=Browser
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-screenshots
+          path: tests/Browser/Screenshots/
+          retention-days: 7
+
   phpstan:
     name: Run PHPStan
     runs-on: ubuntu-latest
